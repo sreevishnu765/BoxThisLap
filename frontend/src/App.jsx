@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import LiveTable from "./LiveTable";
 import "./App.css";
 
+const API = import.meta.env.VITE_API_URL ?? "";
+
 function isLive(s, now) {
   const start = new Date(s.start_utc).getTime();
   const end = new Date(s.end_utc).getTime();
@@ -14,7 +16,7 @@ export default function App() {
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
-    fetch("/api/sessions/upcoming")
+    fetch(`${API}/api/sessions/upcoming`)
       .then((res) => res.json())
       .then((data) => setSessions(Array.isArray(data) ? data : []))
       .catch(() => setSessions([]));

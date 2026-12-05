@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API = import.meta.env.VITE_API_URL ?? "";
+
 export function useLive(intervalMs = 1000) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -8,7 +10,7 @@ export function useLive(intervalMs = 1000) {
     let alive = true;
     async function tick() {
       try {
-        const res = await fetch("/api/live");
+        const res = await fetch(`${API}/api/live`);
         const json = await res.json();
         if (alive) {
           setData(json);

@@ -22,7 +22,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"https://.*\.pages\.dev|http://localhost:\d+",
+    allow_origin_regex=r"https://.*\.(pages|workers)\.dev|http://localhost:\d+",
     allow_methods=["*"],
     allow_headers=["*"],
 )
