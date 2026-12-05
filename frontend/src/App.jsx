@@ -14,7 +14,7 @@ export default function App() {
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/sessions/upcoming")
+    fetch("/api/sessions/upcoming")
       .then((res) => res.json())
       .then((data) => setSessions(Array.isArray(data) ? data : []))
       .catch(() => setSessions([]));

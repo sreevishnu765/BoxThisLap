@@ -8,7 +8,7 @@ export function useLive(intervalMs = 1000) {
     let alive = true;
     async function tick() {
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/live");
+        const res = await fetch("/api/live");
         const json = await res.json();
         if (alive) {
           setData(json);

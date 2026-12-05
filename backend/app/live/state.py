@@ -89,14 +89,18 @@ class LiveState:
         return bool(isinstance(t, dict) and t.get("Retired"))
 
     def _flag_shown(self) -> bool:
+        # Only the latest track-wide flag counts: chequered stays on until
+        # a green or red flag comes after it (e.g. start of Q2 / Q3).
         rc = self.state.get("RaceControlMessages")
         msgs = _as_list(rc.get("Messages")) if isinstance(rc, dict) else []
-        return any(
-            isinstance(m, dict)
-            and m.get("Flag") == "CHEQUERED"
-            and m.get("Scope") == "Track"
-            for m in msgs
-        )
+        for m in reversed(msgs):
+            if (
+                isinstance(m, dict)
+                and m.get("Scope") == "Track"
+                and m.get("Flag") in ("CHEQUERED", "GREEN", "RED")
+            ):
+                return m.get("Flag") == "CHEQUERED"
+        return False
 
     def apply_snapshot(self, result: dict) -> None:
         self.state = result
@@ -118,11 +122,17 @@ class LiveState:
                 self.touched.update(lines)
         merge(self.state.setdefault(topic, {}), patch)
 
-        if topic == "RaceControlMessages" and not self.chequered and self._flag_shown():
-            self.chequered = True
-            self.laps_at_flag = {
-                n: self._laps(n) for n in self._lines() if n != "_kf"
-            }
+        if topic == "RaceControlMessages":
+            shown = self._flag_shown()
+            if shown and not self.chequered:
+                self.chequered = True
+                self.laps_at_flag = {
+                    n: self._laps(n) for n in self._lines() if n != "_kf"
+                }
+            elif not shown and self.chequered:
+                self.chequered = False
+                self.laps_at_flag = {}
+                self.finished = set()
         elif topic == "TimingData" and self.chequered:
             lines = patch.get("Lines")
             if isinstance(lines, dict):

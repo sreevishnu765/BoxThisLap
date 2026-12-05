@@ -59,7 +59,7 @@ function Tyre({ tyre }) {
 }
 
 function FlagPill({ data }) {
-  if (data.chequered) {
+  if (data.chequered && data.track_status?.code !== "5") {
     return <span className="pill chequered">🏁 CHEQUERED FLAG</span>;
   }
   const ts = data.track_status || {};
