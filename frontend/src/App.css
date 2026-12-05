@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,700&display=swap");
+
+:root {
+  --navy: #050914;
+  --navy-light: #0c1226;
+  --red: #e10600;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--navy);
+}
+
+body {
+  display: block;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  color: #fff;
+}
+
+button {
+  font-family: inherit;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  text-align: left;
+}
+
+/* ---------- Live badge ---------- */
+.live-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  background: var(--red);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- Home ---------- */
+.home {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 90px;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(5, 9, 20, 0.35), rgba(5, 9, 20, 0.88)),
+    url("/image.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.brand {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.home-bottom {
+  width: 100%;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sessions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.session {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 280px;
+  padding: 26px 24px;
+  background: rgba(12, 18, 38, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+
+.session:hover {
+  background: rgba(225, 6, 0, 0.22);
+  border-color: var(--red);
+  transform: translateY(-4px);
+}
+
+.session .live-badge {
+  align-self: center;
+}
+
+.session-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.session-meta {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Session page ---------- */
+.app {
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+  background: var(--navy);
+}
+
+.back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--navy-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: #e4e4e7;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.back:hover {
+  border-color: var(--red);
+  transform: translateX(-2px);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1.2;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.page-sub {
+  margin: 6px 0 32px;
+  font-size: 1.2rem;
+  color: #8f9bbd;
+}
+
+.notice {
+  margin: 48px 0;
+  color: #8f9bbd;
+  font-size: 1.15rem;
+}

@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+.live {
+  --bg: #0b0d12;
+  --row: #141821;
+  --row-hover: #1a2030;
+  --line: #232937;
+  --text: #e8ebf2;
+  --muted: #8a93a6;
+  --ob: #b44cff;
+  --pb: #1fd36b;
+
+  font-family: "Titillium Web", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 22px;
+  border-radius: 14px;
+  max-width: 1150px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* session bar */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+}
+.title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stat {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stat b {
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #000;
+}
+.pill.green { background: var(--pb); }
+.pill.yellow { background: #ffd400; }
+.pill.red { background: #ff2e2e; color: #fff; animation: pulse 1s infinite; }
+.pill.chequered { background: #fff; color: #000; }
+.pill.neutral { background: #2a3142; color: var(--text); }
+
+@keyframes pulse {
+  50% { opacity: 0.55; }
+}
+
+/* table */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 3px;
+}
+thead th {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: right;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+thead th.l {
+  text-align: left;
+}
+tbody tr {
+  background: var(--row);
+  transition: background 0.15s;
+}
+tbody tr:hover {
+  background: var(--row-hover);
+}
+tbody tr.idle {
+  opacity: 0.45;
+}
+tbody td {
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+tbody td:first-child {
+  border-radius: 8px 0 0 8px;
+}
+tbody td:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  text-align: right;
+}
+.ob { color: var(--ob); font-weight: 600; }
+.pb { color: var(--pb); font-weight: 600; }
+
+.pos {
+  font-weight: 700;
+  font-size: 1.05rem;
+  width: 3.6em;
+}
+.chq {
+  margin-left: 6px;
+  font-size: 0.95rem;
+}
+
+.drv {
+  border-left: 4px solid var(--team, #5b6478);
+}
+.tla {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+.tla.fastest {
+  color: var(--ob);
+}
+.team {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-left: 10px;
+}
+.pit {
+  margin-left: 8px;
+  background: #2a3142;
+  color: #c9d1e3;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* tyres */
+.tyre {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tyre-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  color: var(--c);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* race control */
+.rc {
+  margin-top: 22px;
+}
+.rc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.rc-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rc-head label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.rc ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.rc li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.rc .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.rc .when {
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  flex: none;
+}
